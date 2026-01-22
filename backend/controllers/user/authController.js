@@ -63,9 +63,41 @@ exports.login = async (req, res) => {
 
 exports.getAllUsers = async (req, res) => {
   try {
-    const users = await User.find({}, "name email role"); // return only needed fields
+    const users = await User.find({}, "name email role"); 
     res.json(users);
   } catch (err) {
     res.status(500).json({ message: err.message });
+  }
+};
+
+exports.updateUserRole = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const { role } = req.body;
+
+    if (!["admin", "moderator", "user"].includes(role)) {
+      return res.status(400).json({ message: "Invalid role value" });
+    }
+
+    if (req.user.id === userId) {
+  return res.status(400).json({ message: "You cannot change your own role" });
+}
+
+    const user = await User.findByIdAndUpdate(
+      userId,
+      { role },
+      { new: true, runValidators: true }
+    ).select("name email role");
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    res.json({
+      message: "User role updated successfully",
+      user,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
   }
 };

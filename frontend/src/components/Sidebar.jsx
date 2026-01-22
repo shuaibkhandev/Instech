@@ -33,6 +33,12 @@ export default function Sidebar({ role }) {
             Analytics
           </Link>
         )}
+
+            {role === "admin" && (
+          <Link href="/dashboard/users" className="hover:bg-gray-700 p-2 rounded">
+            Users
+          </Link>
+        )}
       </nav>
     </aside>
   );
