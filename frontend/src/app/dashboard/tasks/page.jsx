@@ -26,7 +26,7 @@ export default function TasksPage() {
     try {
       const [projectsRes, usersRes] = await Promise.all([
         API.get("/projects"),
-        API.get("/auth"),
+        API.get("/auth/users"),
       ]);
       setProjectsList(projectsRes.data);
       setUsersList(usersRes.data);
