@@ -10,7 +10,12 @@ export default function HomePage() {
   return (
     <div className="flex items-center justify-center h-screen bg-gray-100">
       <div className="w-full max-w-sm">
-        {showRegister ? <RegisterForm /> : <LoginForm />}
+        {showRegister ? (
+          <RegisterForm onSuccess={() => setShowRegister(false)} />
+        ) : (
+          <LoginForm />
+        )}
+
         <p className="mt-4 text-center text-gray-600">
           {showRegister ? (
             <>
