@@ -4,6 +4,7 @@ import { useEffect, useState, useContext } from "react";
 import API from "../../../services/api";
 import { AuthContext } from "../../../contexts/AuthContext";
 import Sidebar from "../../../components/Sidebar";
+import { useRouter } from "next/navigation";
 
 export default function TasksPage() {
   const { user } = useContext(AuthContext);
@@ -17,10 +18,19 @@ export default function TasksPage() {
   const [projectsList, setProjectsList] = useState([]);
   const [usersList, setUsersList] = useState([]);
 
+  const router = useRouter();
+
   useEffect(() => {
     fetchTasks();
     fetchProjectsAndUsers();
   }, []);
+
+          useEffect(() => {
+    if (!user && typeof window !== "undefined") {
+      router.push("/");
+    }
+  }, [user, router]);
+  
 
   const fetchProjectsAndUsers = async () => {
     try {
@@ -31,7 +41,7 @@ export default function TasksPage() {
       setProjectsList(projectsRes.data);
       setUsersList(usersRes.data);
     } catch {
-      alert("Failed to load projects or users");
+      // alert("Failed to load projects or users");
     }
   };
 
@@ -41,7 +51,7 @@ export default function TasksPage() {
       const { data } = await API.get(url);
       setTasks(data);
     } catch {
-      alert("Failed to load tasks");
+      // alert("Failed to load tasks");
     }
   };
 

@@ -4,14 +4,24 @@ import { useEffect, useState, useContext } from "react";
 import API from "../../../services/api";
 import { AuthContext } from "../../../contexts/AuthContext";
 import Sidebar from "../../../components/Sidebar";
+import { useRouter } from "next/navigation";
 
 export default function UsersPage() {
   const { user } = useContext(AuthContext);
   const [users, setUsers] = useState([]);
 
+  const router = useRouter();
+
   useEffect(() => {
     if (user) fetchUsers();
   }, [user]);
+
+          useEffect(() => {
+      if (!user && typeof window !== "undefined") {
+        router.push("/");
+      }
+    }, [user, router]);
+    
 
   const fetchUsers = async () => {
     try {
@@ -19,7 +29,7 @@ export default function UsersPage() {
       setUsers(data);
     } catch (err) {
       console.error(err);
-      alert("Failed to load users");
+      // alert("Failed to load users");
     }
   };
 

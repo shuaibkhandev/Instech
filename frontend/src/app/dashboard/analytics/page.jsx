@@ -4,18 +4,31 @@ import { useEffect, useState, useContext } from "react";
 import API from "../../../services/api";
 import Sidebar from "../../../components/Sidebar";
 import { AuthContext } from "../../../contexts/AuthContext";
+import { useRouter } from "next/navigation";
 
 export default function AnalyticsPage() {
   const { user } = useContext(AuthContext);
+  const router = useRouter();
 
   const [projectStatus, setProjectStatus] = useState({});
   const [taskDistribution, setTaskDistribution] = useState({});
   const [resolvedPerUser, setResolvedPerUser] = useState([]);
   const [moderatorPerformance, setModeratorPerformance] = useState([]);
 
+
+    useEffect(() => {
+  if (!user && typeof window !== "undefined") {
+    router.push("/");
+  }
+}, [user, router]);
+
+
   useEffect(() => {
     if (user) fetchAnalytics();
   }, [user]);
+
+
+
 
   const fetchAnalytics = async () => {
     try {
@@ -38,7 +51,8 @@ export default function AnalyticsPage() {
         setModeratorPerformance(mp.data.taskOverview || []);
       // }
     } catch (err) {
-      alert("Failed to load analytics");
+      console.log(err)
+      // alert("Failed to load analytics");
     }
   };
 

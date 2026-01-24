@@ -4,6 +4,7 @@ import { useEffect, useState, useContext } from "react";
 import API from "../../../services/api";
 import { AuthContext } from "../../../contexts/AuthContext";
 import Sidebar from "../../../components/Sidebar";
+import { useRouter } from "next/navigation";
 
 export default function ProjectsPage() {
   const { user } = useContext(AuthContext);
@@ -11,16 +12,27 @@ export default function ProjectsPage() {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
 
+  const router = useRouter();
+
   useEffect(() => {
     fetchProjects();
   }, []);
+
+          useEffect(() => {
+      if (!user && typeof window !== "undefined") {
+        router.push("/");
+      }
+    }, [user, router]);
+    
+
 
   const fetchProjects = async () => {
     try {
       const { data } = await API.get("/projects");
       setProjects(data);
     } catch (err) {
-      alert("Failed to load projects");
+      console.log(err)
+      // alert("Failed to load projects");
     }
   };
 

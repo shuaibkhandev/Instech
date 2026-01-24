@@ -4,15 +4,27 @@ import { useEffect, useState, useContext } from "react";
 import API from "../../../services/api";
 import { AuthContext } from "../../../contexts/AuthContext";
 import Sidebar from "../../../components/Sidebar";
+import { useRouter } from "next/navigation";
 
 export default function MyTasksPage() {
   const { user } = useContext(AuthContext);
   const [tasks, setTasks] = useState([]);
   const [notes, setNotes] = useState({}); // separate note per task
+ const router = useRouter();
+
+
+
 
   useEffect(() => {
     fetchMyTasks();
   }, []);
+
+        useEffect(() => {
+    if (!user && typeof window !== "undefined") {
+      router.push("/");
+    }
+  }, [user, router]);
+  
 
   const fetchMyTasks = async () => {
     try {
@@ -20,7 +32,7 @@ export default function MyTasksPage() {
       setTasks(data);
     } catch (err) {
       console.error(err.response?.data || err.message);
-      alert("Failed to load your tasks");
+      // alert("Failed to load your tasks");
     }
   };
 
